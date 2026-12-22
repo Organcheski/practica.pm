@@ -1,0 +1,19 @@
+[Unit]
+Description=confbackup: веб-интерфейс на 127.0.0.1:8080
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/confbackup --config /etc/confbackup/config.json web --port 8080
+# CONFBACKUP_WEB_PASSWORD=... (файл с правами 0600)
+EnvironmentFile=-/etc/confbackup/web.env
+UMask=0077
+LogsDirectory=confbackup
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/mnt/backups /etc/confbackup
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

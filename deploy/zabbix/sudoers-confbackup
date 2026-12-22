@@ -1,0 +1,2 @@
+# /etc/sudoers.d/confbackup (права 0440): агенту разрешена только эта команда
+zabbix ALL=(root) NOPASSWD: /usr/local/bin/confbackup --config /etc/confbackup/config.json status --json
