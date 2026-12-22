@@ -1,0 +1,4 @@
+# /etc/cron.d/confbackup — вариант без systemd (права файла 0644)
+MAILTO=admin@rost.test
+0 2 * * * root /usr/local/bin/confbackup --config /etc/confbackup/config.json run
+0 3 * * 0 root /usr/local/bin/confbackup --config /etc/confbackup/config.json verify --all

@@ -1,0 +1,14 @@
+[Unit]
+Description=confbackup: проверка контрольных сумм всех копий
+RequiresMountsFor=/mnt/backups
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/confbackup --config /etc/confbackup/config.json verify --all
+UMask=0077
+LogsDirectory=confbackup
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/mnt/backups

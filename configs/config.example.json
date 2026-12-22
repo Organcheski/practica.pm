@@ -1,0 +1,16 @@
+{
+  "backup_dir": "/mnt/backups/confbackup",
+  "journal": "/mnt/backups/confbackup/journal.db",
+  "log_file": "/var/log/confbackup/confbackup.log",
+  "log_level": "INFO",
+  "rotation": {"keep_last": 7, "max_age_days": 90},
+  "max_file_size_mb": 50,
+  "stale_after_hours": 26,
+  "allowed_source_roots": ["/etc", "/opt/portal"],
+  "sources": [
+    {"name": "nginx", "path": "/etc/nginx", "exclude": ["*.bak", "*~"]},
+    {"name": "postgresql", "path": "/etc/postgresql/15/main"},
+    {"name": "redis", "path": "/etc/redis", "include": ["*.conf"]},
+    {"name": "portal", "path": "/opt/portal/config"}
+  ]
+}

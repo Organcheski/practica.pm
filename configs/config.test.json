@@ -1,0 +1,35 @@
+{
+  "backup_dir": "../var/backups",
+  "journal": "../var/backups/journal.db",
+  "log_file": "../var/log/confbackup.log",
+  "log_level": "INFO",
+  "rotation": {"keep_last": 5, "max_age_days": null},
+  "max_file_size_mb": 10,
+  "stale_after_hours": 26,
+  "allowed_source_roots": ["../testdata"],
+  "sources": [
+    {
+      "name": "nginx",
+      "path": "../testdata/services/nginx",
+      "exclude": ["*.bak"],
+      "description": "Обратный прокси портала и API"
+    },
+    {
+      "name": "postgresql",
+      "path": "../testdata/services/postgresql",
+      "description": "СУБД корпоративного портала"
+    },
+    {
+      "name": "redis",
+      "path": "../testdata/services/redis",
+      "include": ["*.conf"],
+      "description": "Кэш портала"
+    },
+    {
+      "name": "portal",
+      "path": "../testdata/services/portal",
+      "keep_last": 7,
+      "description": "Настройки корпоративного портала"
+    }
+  ]
+}
